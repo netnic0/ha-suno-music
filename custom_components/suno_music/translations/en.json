@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Suno Music API",
+        "description": "Enter the base URL of your self-hosted suno-api instance (e.g. http://localhost:3000).",
+        "data": {
+          "base_url": "suno-api base URL"
+        },
+        "data_description": {
+          "base_url": "URL of your suno-api Docker/Vercel instance. The integration will validate connectivity before saving."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Suno Music API",
+        "description": "Update the suno-api base URL.",
+        "data": {
+          "base_url": "suno-api base URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach suno-api. Check the URL and make sure the server is running.",
+      "unknown": "Unexpected error. Check the logs."
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_service%]",
+      "reconfigure_successful": "Reconfiguration successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "credits_left": { "name": "Credits left" },
+      "monthly_limit": { "name": "Monthly limit" },
+      "credits_used": { "name": "Credits used" }
+    },
+    "media_player": {
+      "suno_player": { "name": "Suno Player" }
+    }
+  }
+}

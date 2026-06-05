@@ -1,0 +1,54 @@
+generate_music:
+  fields:
+    prompt:
+      selector:
+        text:
+    make_instrumental:
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        text:
+
+custom_generate:
+  fields:
+    prompt:
+      selector:
+        text:
+          multiline: true
+    tags:
+      selector:
+        text:
+    title:
+      selector:
+        text:
+    make_instrumental:
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        text:
+
+generate_lyrics:
+  fields:
+    prompt:
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        text:
+
+get_song_info:
+  fields:
+    song_id:
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        text:
+
+refresh_quota:
+  fields:
+    config_entry_id:
+      selector:
+        text:

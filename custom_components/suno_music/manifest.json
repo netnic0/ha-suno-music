@@ -1,0 +1,16 @@
+{
+  "domain": "suno_music",
+  "name": "Suno Music",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/example/ha-suno-music",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/example/ha-suno-music/issues",
+  "loggers": [
+    "custom_components.suno_music"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [],
+  "version": "0.1.0"
+}

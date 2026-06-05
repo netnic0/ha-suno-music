@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Suno Music API",
+        "description": "Enter the base URL of your self-hosted suno-api instance (e.g. http://localhost:3000).",
+        "data": {
+          "base_url": "suno-api base URL"
+        },
+        "data_description": {
+          "base_url": "URL of your suno-api Docker/Vercel instance. The integration will validate connectivity before saving."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Suno Music API",
+        "description": "Update the suno-api base URL.",
+        "data": {
+          "base_url": "suno-api base URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach suno-api. Check the URL and make sure the server is running.",
+      "unknown": "Unexpected error. Check the logs."
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_service%]",
+      "reconfigure_successful": "Reconfiguration successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "credits_left": { "name": "Credits left" },
+      "monthly_limit": { "name": "Monthly limit" },
+      "credits_used": { "name": "Credits used" }
+    },
+    "media_player": {
+      "suno_player": { "name": "Suno Player" }
+    }
+  },
+  "services": {
+    "generate_music": {
+      "name": "Generate music",
+      "description": "Submit a text-to-music generation request. A suno_music_generated event is fired when the audio is ready.",
+      "fields": {
+        "prompt": {
+          "name": "Prompt",
+          "description": "Text description of the music to generate."
+        },
+        "make_instrumental": {
+          "name": "Instrumental",
+          "description": "Generate instrumental music without lyrics."
+        },
+        "config_entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional. Targets a specific Suno Music config entry when multiple are configured."
+        }
+      }
+    },
+    "custom_generate": {
+      "name": "Custom generate",
+      "description": "Generate music with explicit lyrics, style tags, and title.",
+      "fields": {
+        "prompt": {
+          "name": "Lyrics",
+          "description": "Song lyrics or text prompt."
+        },
+        "tags": {
+          "name": "Style tags",
+          "description": "Comma-separated style descriptors (e.g. 'pop, upbeat, female vocals')."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Song title."
+        },
+        "make_instrumental": {
+          "name": "Instrumental",
+          "description": "Generate instrumental music without lyrics."
+        },
+        "config_entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional. Targets a specific Suno Music config entry."
+        }
+      }
+    },
+    "generate_lyrics": {
+      "name": "Generate lyrics",
+      "description": "Generate song lyrics from a text prompt. Fires a suno_music_lyrics_generated event with the result.",
+      "fields": {
+        "prompt": {
+          "name": "Prompt",
+          "description": "Description of the song for which to generate lyrics."
+        },
+        "config_entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional. Targets a specific Suno Music config entry."
+        }
+      }
+    },
+    "get_song_info": {
+      "name": "Get song info",
+      "description": "Fetch details for a song by ID. Returns song data directly to the automation.",
+      "fields": {
+        "song_id": {
+          "name": "Song ID",
+          "description": "Suno song ID (UUID)."
+        },
+        "config_entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional. Targets a specific Suno Music config entry."
+        }
+      }
+    },
+    "refresh_quota": {
+      "name": "Refresh quota",
+      "description": "Force an immediate refresh of the account quota sensors.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional. Targets a specific Suno Music config entry."
+        }
+      }
+    }
+  }
+}
